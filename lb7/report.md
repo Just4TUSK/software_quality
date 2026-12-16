@@ -1,84 +1,54 @@
-# Лабораторна робота №6
+# Лабораторна робота №7
 
-## Автоматизація тестування вебінтерфейсу з використанням Playwright
+## Статичний аналіз коду та автоматизація перевірок якості за допомогою GitHub Actions
 
-**Виконав: Радомський Дмитро Миколайович**
+**Виконав:** Радомський Дмитро Миколайович
 
-**Група: 6.1213-2пі**
+**Група:** 6.1213-2пі
 
-**Дата: 16.12.2026**
+**Дата:** 16.12.2026
 
 ## Середовище тестування
+- Node.js:
+- npm:
+- ESLint:
+- Vitest:
+- Репозиторій:
+- Гілка: lb7
 
-- Мова: JavaScript
-- Інструмент: Playwright
-- Браузер: Chromium
-- Об'єкт тестування: https://www.saucedemo.com/
-
-## Реалізовані тести
-
-| ID | Сценарій | Статус |
+## Статичний аналіз
+Файл: src/order-utils.js
+| Правило | Проблема | Виправлення |
 |---|---|---|
-| TC-01 | Успішна авторизація | Passed |
-| TC-02 | Авторизація з неправильним паролем | Passed |
-| TC-03 | Додавання товару до кошика | Passed |
+| no-unused-vars | 'temporaryDiscount' is assigned a value but never used | Видалення зайвого параметра |
+| no-unused-vars | 'shippingCost' is defined but never used | Замінити deliveryCost |
+| no-undef | 'deliveryCost' is not defined | Видалення з коду |
 
+| Етап | Errors | Warnings |
+ |---|---|---|
+| До виправлення | 3 | 0 |
+| Після виправлення | 0 | 0 |
 ## Результати тестування
+| Функція | Test Data | Expected | Actual | Result |
+ |---|---|---|---|---|
+| calculateOrderTotal | 100, 3 | 300 | 300 | PASS |
+| calculateOrderWithDelivery | 300, 100 | 400 | 400 | PASS |
 
-### TC-01. Успішна авторизація
+## Continuous Integration
+Workflow: Code Quality
+| Етап | Expected | Actual | Workflow Run (URL) |
+|---|---|---|---|
+| Початковий запуск | Success | Success | https://github.com/Just4TUSK/software_quality/actions/runs/49777881171 |
+| Контрольоване порушення | Failure | Failure | https://github.com/Just4TUSK/software_quality/actions/runs/49778727490 |
+| Після виправлення | Success | Success | https://github.com/Just4TUSK/software_quality/actions/runs/49777881171 |
 
-**Expected Result:**
+## Аналіз невдалого запуску
+- Step, що завершився невдало: Run ESlint
+- Правило ESLint: no-unused-vars
+- Причина порушення: 'unusedValue' is assigned a value but never used
+- Чому наступний Step не виконався: ВОни були пропущені, бо минулий процес закінчив свою роботу з помилкою.
+- Спосіб виправлення: Видалення невикористовуваної змінної
 
-Після введення правильного логіна та пароля
-відкривається сторінка каталогу товарів.
-
-**Actual Result:**
-
-Після натискання Login відкрилася сторінка
-inventory.html, відобразився заголовок Products.
-
-**Status:** Passed
-
-### TC-02. Неправильний пароль
-
-**Expected Result:**
-
-Після введення не правильного логіна та пароля
-отриуємо повідомлення про помилку авторизації.
-
-**Actual Result:**
-
-Після натискання Login відобразилось повідомлення "Username and password do not
-match".
-
-**Status:** Passed
-
-### TC-03. Додавання товару
-
-**Expected Result:**
-
-Користувач успішно авторизується в системі.
-
-Після натискання кнопки додавання товару до кошика лічильник кошика відображає значення «1».
-
-Після переходу до кошика товар «Sauce Labs Bolt T-Shirt» відображається у списку товарів.
-
-URL сторінки відповідає cart.html.
-
-**Actual Result:**
-
-Авторизація пройшла успішно.
-
-Товар «Sauce Labs Bolt T-Shirt» успішно додано до кошика.
-
-Лічильник кошика відображає значення «1».
-
-Після переходу до кошика товар відображається у списку.
-
-Перехід на сторінку кошика виконано успішно.
-
-**Status:** Passed
-
-## Аналіз результатів
-
-Було виконано 3 автоматизованих тести, кожен закінчив свою роботу зі статусом Passed.
+## Pull Request
+Посилання: https://github.com/Just4TUSK/software_quality/pull/6
+Результат Checks: ![img.png](img.png)
